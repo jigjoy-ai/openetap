@@ -1,0 +1,135 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux, os: ubuntu-22.04, file: OpenETAP-linux-x86_64.tar.gz }
+          - { name: macOS, os: macos-latest, file: OpenETAP-macos.zip }
+          - { name: Windows, os: windows-latest, file: OpenETAP-windows-x86_64.zip }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Linux biblioteke
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev libx11-xcb-dev \
+            libxcb1-dev libfontconfig-dev libfreetype-dev \
+            mesa-vulkan-drivers xvfb imagemagick
+
+      - name: Rust
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          if [ "$RUNNER_OS" = macOS ]; then
+            rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          fi
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Testovi proračuna
+        run: cargo test --locked --release -p openetap-core
+
+      - name: Paket za Linux
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --locked --release -p openetap
+          mkdir -p dist/OpenETAP
+          install -m755 -s target/release/openetap dist/OpenETAP/
+          cp LICENSE README.md dist/OpenETAP/
+          tar -C dist -czf "${{ matrix.file }}" OpenETAP
+
+      - name: Paket za macOS
+        if: runner.os == 'macOS'
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "11.0"
+        run: |
+          cargo build --locked --release -p openetap \
+            --target aarch64-apple-darwin --target x86_64-apple-darwin
+          app=dist/OpenETAP.app/Contents
+          mkdir -p "$app/MacOS" "$app/Resources"
+          lipo -create -output "$app/MacOS/openetap" target/*-apple-darwin/release/openetap
+          strip -x "$app/MacOS/openetap"
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          sed "s/@VERSION@/$version/g" packaging/Info.plist > "$app/Info.plist"
+          cp LICENSE "$app/Resources/"
+          codesign --force --sign - dist/OpenETAP.app
+          codesign --verify --strict dist/OpenETAP.app
+          ditto -c -k --keepParent dist/OpenETAP.app "${{ matrix.file }}"
+
+      - name: Paket za Windows
+        if: runner.os == 'Windows'
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: |
+          cargo build --locked --release -p openetap
+          mkdir -p dist/OpenETAP
+          cp target/release/openetap.exe dist/OpenETAP/OpenETAP.exe
+          cp LICENSE README.md dist/OpenETAP/
+          cd dist && 7z a -tzip "../${{ matrix.file }}" OpenETAP
+
+      # Otvara gotov program; pada ako se ugasi u prvih 15 sekundi.
+      - name: Probno pokretanje
+        env:
+          OPENETAP_DB: ${{ runner.temp }}/proba.db
+        run: bash packaging/smoke.sh
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: slika-${{ matrix.name }}
+          path: slika.png
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: paket-${{ matrix.name }}
+          path: ${{ matrix.file }}
+          if-no-files-found: error
+
+  release:
+    name: Release
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: paket-*
+          merge-multiple: true
+          path: paketi
+      - name: Objava
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd paketi
+          sha256sum * > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "OpenETAP $GITHUB_REF_NAME" *

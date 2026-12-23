@@ -1,0 +1,5 @@
+# GPUI 0.3 koristi API-je kojih nema u Rustu 1.98.
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

@@ -1,0 +1,12 @@
+[package]
+name = "openetap-core"
+description = "Model mreže i proračuni: tokovi snaga i kratak spoj"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+num-complex = "0.4"
+rusqlite = { version = "0.44.0", features = ["bundled"] }

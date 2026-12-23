@@ -1,0 +1,17 @@
+[package]
+name = "openetap"
+description = "Desktop editor jednopolnih šema"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+# Upravljanje prozorom iz skripte, za proveru UI-ja: vidi README.
+driver = ["gpui-kit/driver"]
+
+[dependencies]
+openetap-core = { path = "../core" }
+gpui-kit = "1.1.0"
+
+[dev-dependencies]
+gpui-kit = { version = "1.1.0", features = ["test-support"] }

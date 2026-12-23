@@ -1,0 +1,484 @@
+{
+  "version": 7,
+  "name": "Razvod sa dva motora",
+  "f_hz": 50.0,
+  "standard": {
+    "id": "srps-skripta",
+    "name": "SRPS, školski proračun bez K_T",
+    "region": "Srbija",
+    "sources": "Kao SRPS, uz pojednostavljenje uobičajeno u nastavi",
+    "note": "Impedansa transformatora se ne koriguje, pa struja kratkog spoja odstupa od IEC 60909-0.",
+    "values": {
+      "alpha": 0.004,
+      "bus_drop": 10.0,
+      "bus_kv": 20.0,
+      "cap_current": 1.3,
+      "drop_extra_max": 0.5,
+      "drop_from_m": 100.0,
+      "drop_grid": 5.0,
+      "drop_own": 8.0,
+      "drop_per_m": 0.005,
+      "f_hz": 50.0,
+      "i2_factor": 1.45,
+      "kt_factor": 0.95,
+      "kt_x": 0.6,
+      "load_limit": 100.0,
+      "load_warn": 80.0,
+      "motor_drop": 15.0,
+      "use_kt": 0.0,
+      "v_limit": 10.0,
+      "v_warn": 5.0
+    },
+    "steps": {
+      "c_max": [
+        {
+          "upto": null,
+          "value": 1.1
+        }
+      ],
+      "c_min": [
+        {
+          "upto": 1.0,
+          "value": 0.9
+        },
+        {
+          "upto": null,
+          "value": 1.0
+        }
+      ],
+      "frequencies": [
+        {
+          "upto": null,
+          "value": 50.0
+        },
+        {
+          "upto": null,
+          "value": 60.0
+        }
+      ],
+      "making": [
+        {
+          "upto": 6.0,
+          "value": 1.5
+        },
+        {
+          "upto": 10.0,
+          "value": 1.7
+        },
+        {
+          "upto": 20.0,
+          "value": 2.0
+        },
+        {
+          "upto": 50.0,
+          "value": 2.1
+        },
+        {
+          "upto": null,
+          "value": 2.2
+        }
+      ],
+      "r20_al": [
+        {
+          "upto": 16.0,
+          "value": 1.91
+        },
+        {
+          "upto": 25.0,
+          "value": 1.2
+        },
+        {
+          "upto": 35.0,
+          "value": 0.868
+        },
+        {
+          "upto": 50.0,
+          "value": 0.641
+        },
+        {
+          "upto": 70.0,
+          "value": 0.443
+        },
+        {
+          "upto": 95.0,
+          "value": 0.32
+        },
+        {
+          "upto": 120.0,
+          "value": 0.253
+        },
+        {
+          "upto": 150.0,
+          "value": 0.206
+        },
+        {
+          "upto": 185.0,
+          "value": 0.164
+        },
+        {
+          "upto": 240.0,
+          "value": 0.125
+        },
+        {
+          "upto": 300.0,
+          "value": 0.1
+        },
+        {
+          "upto": 400.0,
+          "value": 0.0778
+        },
+        {
+          "upto": 500.0,
+          "value": 0.0605
+        },
+        {
+          "upto": 630.0,
+          "value": 0.0469
+        }
+      ],
+      "r20_cu": [
+        {
+          "upto": 1.5,
+          "value": 12.1
+        },
+        {
+          "upto": 2.5,
+          "value": 7.41
+        },
+        {
+          "upto": 4.0,
+          "value": 4.61
+        },
+        {
+          "upto": 6.0,
+          "value": 3.08
+        },
+        {
+          "upto": 10.0,
+          "value": 1.83
+        },
+        {
+          "upto": 16.0,
+          "value": 1.15
+        },
+        {
+          "upto": 25.0,
+          "value": 0.727
+        },
+        {
+          "upto": 35.0,
+          "value": 0.524
+        },
+        {
+          "upto": 50.0,
+          "value": 0.387
+        },
+        {
+          "upto": 70.0,
+          "value": 0.268
+        },
+        {
+          "upto": 95.0,
+          "value": 0.193
+        },
+        {
+          "upto": 120.0,
+          "value": 0.153
+        },
+        {
+          "upto": 150.0,
+          "value": 0.124
+        },
+        {
+          "upto": 185.0,
+          "value": 0.0991
+        },
+        {
+          "upto": 240.0,
+          "value": 0.0754
+        },
+        {
+          "upto": 300.0,
+          "value": 0.0601
+        },
+        {
+          "upto": 400.0,
+          "value": 0.047
+        },
+        {
+          "upto": 500.0,
+          "value": 0.0366
+        },
+        {
+          "upto": 630.0,
+          "value": 0.0283
+        }
+      ],
+      "t_off": [
+        {
+          "upto": 120.0,
+          "value": 0.8
+        },
+        {
+          "upto": 230.0,
+          "value": 0.4
+        },
+        {
+          "upto": 400.0,
+          "value": 0.2
+        },
+        {
+          "upto": null,
+          "value": 0.1
+        }
+      ],
+      "voltages": [
+        {
+          "upto": null,
+          "value": 0.4
+        },
+        {
+          "upto": null,
+          "value": 10.0
+        },
+        {
+          "upto": null,
+          "value": 20.0
+        },
+        {
+          "upto": null,
+          "value": 35.0
+        },
+        {
+          "upto": null,
+          "value": 110.0
+        },
+        {
+          "upto": null,
+          "value": 220.0
+        },
+        {
+          "upto": null,
+          "value": 400.0
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": 1,
+      "name": "Mreža 20 kV",
+      "x": 0.0,
+      "y": 0.0,
+      "in_service": true,
+      "type": "bus",
+      "vn_kv": 20.0,
+      "width": 160.0
+    },
+    {
+      "id": 2,
+      "name": "KS0",
+      "x": 0.0,
+      "y": 160.0,
+      "in_service": true,
+      "type": "bus",
+      "vn_kv": 0.4,
+      "width": 160.0
+    },
+    {
+      "id": 3,
+      "name": "KS1",
+      "x": 0.0,
+      "y": 340.0,
+      "in_service": true,
+      "type": "bus",
+      "vn_kv": 0.4,
+      "width": 160.0
+    },
+    {
+      "id": 4,
+      "name": "KS2",
+      "x": -160.0,
+      "y": 520.0,
+      "in_service": true,
+      "type": "bus",
+      "vn_kv": 0.4,
+      "width": 160.0
+    },
+    {
+      "id": 5,
+      "name": "KS3",
+      "x": 160.0,
+      "y": 520.0,
+      "in_service": true,
+      "type": "bus",
+      "vn_kv": 0.4,
+      "width": 160.0
+    },
+    {
+      "id": 6,
+      "name": "M1",
+      "x": 0.0,
+      "y": -80.0,
+      "in_service": true,
+      "type": "grid",
+      "bus": 1,
+      "vm_pu": 1.0,
+      "sk_max_mva": 500.0,
+      "sk_min_mva": 400.0,
+      "rx": 0.1,
+      "earthed": false,
+      "x0x1": 1.0,
+      "r0x0": 0.1
+    },
+    {
+      "id": 7,
+      "name": "T1",
+      "x": 0.0,
+      "y": 80.0,
+      "in_service": true,
+      "type": "transformer",
+      "hv": 1,
+      "lv": 2,
+      "sn_mva": 0.63,
+      "vn_hv_kv": 20.0,
+      "vn_lv_kv": 0.4,
+      "vk_percent": 4.0,
+      "vkr_percent": 0.8571428571428572,
+      "pfe_kw": 0.86,
+      "i0_percent": 0.7,
+      "tap_pos": 0.0,
+      "tap_step_percent": 2.5,
+      "group": "Dyn",
+      "z0z1": 1.0,
+      "rn_ohm": 0.0
+    },
+    {
+      "id": 8,
+      "name": "V1",
+      "x": -40.0,
+      "y": 250.0,
+      "in_service": true,
+      "type": "line",
+      "from": 2,
+      "to": 3,
+      "length_km": 0.045,
+      "r_ohm_km": 0.18,
+      "x_ohm_km": 0.0762,
+      "c_nf_km": 0.0,
+      "max_i_ka": 0.193,
+      "r0_ohm_km": 0.72,
+      "x0_ohm_km": 0.3048,
+      "end_temp_c": 80.0,
+      "section_mm2": 95.0,
+      "material": "",
+      "k_sc": 115.0,
+      "k_load": 0.855,
+      "device": "Nzmc1",
+      "ir_a": 160.0,
+      "ii_a": 1280.0,
+      "icu_ka": 36.0,
+      "t_trip_s": 0.04
+    },
+    {
+      "id": 9,
+      "name": "V2",
+      "x": -160.0,
+      "y": 430.0,
+      "in_service": true,
+      "type": "line",
+      "from": 3,
+      "to": 4,
+      "length_km": 0.1,
+      "r_ohm_km": 0.34,
+      "x_ohm_km": 0.0779,
+      "c_nf_km": 0.0,
+      "max_i_ka": 0.153,
+      "r0_ohm_km": 1.9120000000000001,
+      "x0_ohm_km": 0.3116,
+      "end_temp_c": 80.0,
+      "section_mm2": 50.0,
+      "material": "",
+      "k_sc": 115.0,
+      "k_load": 0.6960000000000001,
+      "device": "Nzmb1",
+      "ir_a": 105.0,
+      "ii_a": 1250.0,
+      "icu_ka": 25.0,
+      "t_trip_s": 0.04
+    },
+    {
+      "id": 10,
+      "name": "V3",
+      "x": 160.0,
+      "y": 430.0,
+      "in_service": true,
+      "type": "line",
+      "from": 3,
+      "to": 5,
+      "length_km": 0.03,
+      "r_ohm_km": 0.486,
+      "x_ohm_km": 0.0783,
+      "c_nf_km": 0.0,
+      "max_i_ka": 0.126,
+      "r0_ohm_km": 3.936,
+      "x0_ohm_km": 0.3132,
+      "end_temp_c": 80.0,
+      "section_mm2": 35.0,
+      "material": "",
+      "k_sc": 115.0,
+      "k_load": 0.6960000000000001,
+      "device": "Pkzm463",
+      "ir_a": 58.0,
+      "ii_a": 1008.0,
+      "icu_ka": 50.0,
+      "t_trip_s": 0.04
+    },
+    {
+      "id": 11,
+      "name": "P1",
+      "x": 60.0,
+      "y": 240.0,
+      "in_service": true,
+      "type": "load",
+      "bus": 2,
+      "p_mw": 0.2,
+      "q_mvar": 0.08,
+      "target_cos_phi": 0.95
+    },
+    {
+      "id": 12,
+      "name": "EM1",
+      "x": -160.0,
+      "y": 600.0,
+      "in_service": true,
+      "type": "motor",
+      "bus": 4,
+      "pn_mw": 0.055,
+      "eta_percent": 92.1,
+      "cos_phi": 0.86,
+      "target_cos_phi": 0.95,
+      "ik_in": 7.3,
+      "cos_start": 0.3,
+      "t_start_s": 2.0,
+      "star_delta": false
+    },
+    {
+      "id": 13,
+      "name": "EM2",
+      "x": 160.0,
+      "y": 600.0,
+      "in_service": true,
+      "type": "motor",
+      "bus": 5,
+      "pn_mw": 0.03,
+      "eta_percent": 91.0,
+      "cos_phi": 0.85,
+      "target_cos_phi": 0.95,
+      "ik_in": 7.0,
+      "cos_start": 0.3,
+      "t_start_s": 2.0,
+      "star_delta": false
+    }
+  ]
+}
