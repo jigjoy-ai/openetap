@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Pokreće spakovan program, čeka da se otvori i slika ekran u slika.png.
 set -euo pipefail
+export LC_ALL=C.UTF-8
 
 case "$RUNNER_OS" in
   Linux)
@@ -16,7 +17,12 @@ pid=$!
 sleep 15
 
 case "$RUNNER_OS" in
-  Linux) import -window root slika.png ;;
+  Linux)
+    window=$(xwininfo -root -tree | awk '/OpenETAP/ {print $1; exit}')
+    import -window "$window" slika.png
+    # Prozor koji postoji, a ništa ne crta, ima samo jednu boju.
+    test "$(identify -format %k slika.png)" -gt 50
+    ;;
   macOS) screencapture -x slika.png || true ;;
   Windows)
     powershell -NoProfile -Command '

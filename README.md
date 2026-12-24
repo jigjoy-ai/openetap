@@ -28,7 +28,9 @@ warn you the first time you open the app:
 - **Windows:** click "More info", then "Run anyway".
 - **macOS:** try to open the app, then go to System Settings → Privacy &
   Security → "Open Anyway".
-- **Linux:** extract the archive, then run `./OpenETAP/openetap`.
+- **Linux:** extract the archive, then run `./OpenETAP/openetap`. It is tested on
+  Ubuntu 24.04. On Ubuntu 22.04 without a graphics card (software Vulkan, e.g. in
+  a virtual machine) the window stays blank.
 
 ## Running from source
 

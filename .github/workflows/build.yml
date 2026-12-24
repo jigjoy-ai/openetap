@@ -39,8 +39,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev libx11-xcb-dev \
-            libxcb1-dev libfontconfig-dev libfreetype-dev \
-            mesa-vulkan-drivers xvfb imagemagick
+            libxcb1-dev libfontconfig-dev libfreetype-dev
 
       - name: Rust
         run: |
@@ -94,12 +93,13 @@ jobs:
 
       # Otvara gotov program; pada ako se ugasi u prvih 15 sekundi.
       - name: Probno pokretanje
+        if: runner.os != 'Linux'
         env:
           OPENETAP_DB: ${{ runner.temp }}/proba.db
         run: bash packaging/smoke.sh
 
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && runner.os != 'Linux'
         with:
           name: slika-${{ matrix.name }}
           path: slika.png
@@ -111,10 +111,36 @@ jobs:
           path: ${{ matrix.file }}
           if-no-files-found: error
 
+  # Paket se pravi na 22.04 zbog starijeg glibc-a, ali se pokreće na 24.04:
+  # softverski Vulkan sa 22.04 ne iscrtava prozor.
+  linux-smoke:
+    name: Linux proba
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: paket-Linux
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libxkbcommon-x11-0 mesa-vulkan-drivers xvfb x11-utils imagemagick
+          mkdir dist && tar -C dist -xzf OpenETAP-linux-x86_64.tar.gz
+      - env:
+          OPENETAP_DB: ${{ runner.temp }}/proba.db
+        run: bash packaging/smoke.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: slika-Linux
+          path: slika.png
+          if-no-files-found: warn
+
   release:
     name: Release
     if: github.ref_type == 'tag'
-    needs: build
+    needs: [build, linux-smoke]
     runs-on: ubuntu-latest
     permissions:
       contents: write
